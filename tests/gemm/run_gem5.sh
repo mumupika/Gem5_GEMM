@@ -18,19 +18,24 @@ run_case() {
         | tee "$outdir/log.txt"
 }
 
-run_case r1_naive_nocache           gem5_simple.py
-run_case r2_naive_ikj_nocache       gem5_simple.py           --kernel naive_gemm_ikj
-run_case r3_blocked_nocache         gem5_simple.py           --kernel blocked_gemm
-run_case r4_naive_2lvl              gem5_two_level_simple.py
-run_case r5_blocked_2lvl            gem5_two_level_simple.py --kernel blocked_gemm
-run_case r6_blocked_2lvl_ikj        gem5_two_level_simple.py --kernel blocked_gemm_ikj
-run_case r7_blocked_2lvl_ikj_nomin  gem5_two_level_simple.py --kernel blocked_gemm_ikj_nomin
-run_case r8_blocked_pointer         gem5_two_level_simple.py --kernel blocked_gemm_pointer
-run_case r9_blocked_reg             gem5_two_level_simple.py --kernel blocked_gemm_reg
-run_case r10_blocked_sse            gem5_two_level_simple.py --kernel blocked_gemm_sse
-run_case r11_naive_o2_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o2
-run_case r12_naive_o3_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o3
-run_case r13_blocked_reg_o2         gem5_two_level_simple.py --kernel blocked_gemm_reg_o2
-run_case r14_blocked_sse_o2         gem5_two_level_simple.py --kernel blocked_gemm_sse_o2
-run_case r15_blocked_sse_16         gem5_two_level_simple.py --kernel blocked_gemm_sse_16
-run_case r16_blocked_sse_16_o2      gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2
+# run_case r1_naive_nocache           gem5_simple.py
+# run_case r2_naive_ikj_nocache       gem5_simple.py           --kernel naive_gemm_ikj
+# run_case r3_blocked_nocache         gem5_simple.py           --kernel blocked_gemm
+# run_case r4_naive_2lvl              gem5_two_level_simple.py
+# run_case r5_blocked_2lvl            gem5_two_level_simple.py --kernel blocked_gemm
+# run_case r6_blocked_2lvl_ikj        gem5_two_level_simple.py --kernel blocked_gemm_ikj
+# run_case r7_blocked_2lvl_ikj_nomin  gem5_two_level_simple.py --kernel blocked_gemm_ikj_nomin
+# run_case r8_blocked_pointer         gem5_two_level_simple.py --kernel blocked_gemm_pointer
+# run_case r9_blocked_reg             gem5_two_level_simple.py --kernel blocked_gemm_reg
+# run_case r10_blocked_sse            gem5_two_level_simple.py --kernel blocked_gemm_sse
+# run_case r11_naive_o2_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o2
+# run_case r12_naive_o3_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o3
+# run_case r13_blocked_reg_o2         gem5_two_level_simple.py --kernel blocked_gemm_reg_o2
+# run_case r14_blocked_sse_o2         gem5_two_level_simple.py --kernel blocked_gemm_sse_o2
+# run_case r15_blocked_sse_16         gem5_two_level_simple.py --kernel blocked_gemm_sse_16
+# run_case r16_blocked_sse_16_o2      gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2
+run_case r17_h4_l1lat2     gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --l1-lat 2
+run_case r18_h4_l1lat3     gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --l1-lat 3
+run_case r19_h4_l2lat20    gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --l2-lat 20
+run_case r20_h4_l1l2       gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --l1-lat 3 --l2-lat 20
+run_case r21_h3_l2_128     gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --l2-size 128KiB

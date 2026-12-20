@@ -33,30 +33,30 @@ system.cpu = X86TimingSimpleCPU()
 
 # Create 2 level Cache hierarchy here.
 l1_ic = L1ICache(
-    size="16KiB",
+    size=l1_ic_cap,
     assoc=8,
-    tag_latency=1,
-    data_latency=1,
+    tag_latency=l1_lat,
+    data_latency=l1_lat,
     response_latency=1,
     mshrs=16,
     tgts_per_mshr=20,
     writeback_clean=True,
 )
 l1_dc = L1DCache(
-    size="16KiB",
+    size=l1_dc_cap,
     assoc=8,
-    tag_latency=1,
-    data_latency=1,
+    tag_latency=l1_lat,
+    data_latency=l1_lat,
     response_latency=1,
     mshrs=16,
     tgts_per_mshr=20,
     writeback_clean=False,
 )
 l2c = L2Cache(
-    size="256KiB",
+    size=l2_cap,
     assoc=16,
-    tag_latency=10,
-    data_latency=10,
+    tag_latency=l2_lat,
+    data_latency=l2_lat,
     response_latency=1,
     mshrs=20,
     tgts_per_mshr=12,

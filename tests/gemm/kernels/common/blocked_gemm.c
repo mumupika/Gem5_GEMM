@@ -4,7 +4,6 @@
 #include "gemm_harness.h"
 
 /*
-    The block size should match gem5 Cache block size.
     Here we have 32x40, 32x40, 32x32 => 14336 Bytes;
     With normal settings of l1dcache => 16KiB = 16384 Bytes.
 */

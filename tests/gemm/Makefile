@@ -29,6 +29,7 @@ KERNEL_FLAGS  := -g -Wall -Wextra -I. -I$(M5INC) -std=c11
 LINK_FLAGS    := -static -no-pie
 
 # ---- specified kernel flags ----
+# format: KFLAGS_{kernel_name} := [FLAGS]
 KFLAGS_naive_gemm_o2 := -O2 -fno-tree-vectorize
 KFLAGS_naive_gemm_o3 := -O3 -fno-fast-math
 KFLAGS_blocked_gemm_reg_o2 := -O2
@@ -50,10 +51,6 @@ COMMON_KERNELS := $(sort $(basename $(notdir $(wildcard kernels/common/*.c))))
 ARM_KERNELS    := $(COMMON_KERNELS) $(sort $(basename $(notdir $(wildcard kernels/arm/*.c))))
 X86_KERNELS    := $(COMMON_KERNELS) $(sort $(basename $(notdir $(wildcard kernels/x86/*.c))))
 NATIVE_KERNELS := $(COMMON_KERNELS) $(sort $(basename $(notdir $(wildcard kernels/x86/*.c))))
-
-# ---- per kernel options ----
-# KFLAGS_naive_gemm := -O0
-# JAGGED_naive_gemm := 1      # (-DGEMM_2D=1)
 
 .PHONY: all harness native clean
 all: harness native

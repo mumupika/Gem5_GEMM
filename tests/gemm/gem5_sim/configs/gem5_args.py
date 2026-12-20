@@ -10,15 +10,39 @@ kernel_dir = os.path.join(thispath, "../../kernels")
 
 isa_opts = ["arm", "riscv", "x86"]
 
+# Add arguments for running.
 parser.add_argument(
     "--kernel", help="Choose needed binary (default: naive_gemm)"
 )
-parser.add_argument("--isa", help="Choose isa", type=str, choices=isa_opts)
+parser.add_argument(
+    "--isa", help="Choose isa (default: x86)", type=str, choices=isa_opts
+)
+parser.add_argument("--l1-lat", help="l1 Cache latency (default: 1)", type=int)
+parser.add_argument(
+    "--l1-dc-size", help="l1 data cache size (default: 16KiB)", type=str
+)
+parser.add_argument(
+    "--l1-ic-size", help="l1 inst cache size (default: 16KiB)", type=str
+)
+parser.add_argument(
+    "--l2-lat", help="l2 Cache latency (default: 10)", type=int
+)
+parser.add_argument(
+    "--l2-size", help="l2 Cache size (default: 256KiB)", type=str
+)
+
 args = parser.parse_args()
 
 # Get the kernel and isa. Defaults: naive_gemm, x86.
 kernel = args.kernel if args.kernel is not None else "naive_gemm"
 isa = args.isa if args.isa is not None else "x86"
+
+# Get Cache related.
+l1_dc_cap = args.l1_dc_size if args.l1_dc_size is not None else "16KiB"
+l1_ic_cap = args.l1_ic_size if args.l1_ic_size is not None else "16KiB"
+l1_lat = args.l1_lat if args.l1_lat is not None else 1
+l2_lat = args.l2_lat if args.l2_lat is not None else 10
+l2_cap = args.l2_size if args.l2_size is not None else "256KiB"
 
 # ISA-aware validation: kernels live in kernels/common and kernels/<isa>/.
 kernel_opts = sorted(
