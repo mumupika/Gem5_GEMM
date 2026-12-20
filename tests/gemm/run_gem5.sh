@@ -50,3 +50,10 @@ run_case r23_i1_minor1              gem5_two_level_simple.py --kernel blocked_ge
 run_case r24_i1_minor4              gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu minor --minor-width 4
 run_case r25_i1_o3                  gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3
 run_case r26_o3_simdfu8             gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --simd-units 8
+run_case r27_o3_width4              gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-width 4
+run_case r28_o3_iq32                gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-iq 32
+run_case r29_o3_lq16                gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-lq 16
+run_case r30_o3_rob96               gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-rob 96
+run_case r31_o3_iq128               gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-iq 128
+run_case r32_o3_iq128_lq64          gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-iq 128 --o3-lq 64
+run_case r33_o3_iq128_lq64_rob256   gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2 --cpu o3 --o3-iq 128 --o3-lq 64 --o3-rob 256

@@ -41,7 +41,13 @@ elif cpu == "minor":
         executeCommitLimit=minor_width,
     )
 else:
-    system.cpu = MyX86O3CPU(simd_units=simd_units)
+    system.cpu = MyX86O3CPU(
+        simd_units=simd_units,
+        width=o3_width,
+        iq_entries=o3_iq,
+        lq_entries=o3_lq,
+        rob_entries=o3_rob,
+    )
 
 # Create 2 level Cache hierarchy here.
 l1_ic = L1ICache(

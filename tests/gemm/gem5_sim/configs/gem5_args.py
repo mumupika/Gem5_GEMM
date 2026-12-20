@@ -56,6 +56,22 @@ parser.add_argument(
 parser.add_argument(
     "--simd-units", help="Simd Units count (default: 4)", type=int
 )
+parser.add_argument(
+    "--o3-width", help="Instruction count (default: 8)", type=int
+)
+parser.add_argument(
+    "--o3-iq",
+    help="Number of instruction queue entries (default: 64)",
+    type=int,
+)
+parser.add_argument(
+    "--o3-lq", help="Number of load queue entries (default: 32)", type=int
+)
+parser.add_argument(
+    "--o3-rob",
+    help="Number of reorder buffer entries (default: 192)",
+    type=int,
+)
 
 args = parser.parse_args()
 
@@ -76,6 +92,11 @@ l2_rp = args.l2_rp if args.l2_rp is not None else "LRURP"
 # Get CPU's execution configuration.
 minor_width = args.minor_width if args.minor_width is not None else 2
 simd_units = args.simd_units if args.simd_units is not None else 4
+o3_width = args.o3_width if args.o3_width is not None else 8
+o3_iq = args.o3_iq if args.o3_iq is not None else 64
+o3_lq = args.o3_lq if args.o3_lq is not None else 32
+o3_rob = args.o3_rob if args.o3_rob is not None else 192
+
 
 # ISA-aware validation: kernels live in kernels/common and kernels/<isa>/.
 kernel_opts = sorted(
