@@ -17,9 +17,12 @@ run_case() {
         | tee "$outdir/log.txt"
 }
 
-run_case r1_naive_nocache     gem5_simple.py
-run_case r2_naive_ikj_nocache gem5_simple.py           --kernel naive_gemm_ikj
-run_case r3_blocked_nocache   gem5_simple.py           --kernel blocked_gemm
-run_case r4_naive_2lvl        gem5_two_level_simple.py
-run_case r5_blocked_2lvl      gem5_two_level_simple.py --kernel blocked_gemm
-run_case r6_blocked_2lvl_ikj  gem5_two_level_simple.py --kernel blocked_gemm_ikj
+run_case r1_naive_nocache           gem5_simple.py
+run_case r2_naive_ikj_nocache       gem5_simple.py           --kernel naive_gemm_ikj
+run_case r3_blocked_nocache         gem5_simple.py           --kernel blocked_gemm
+run_case r4_naive_2lvl              gem5_two_level_simple.py
+run_case r5_blocked_2lvl            gem5_two_level_simple.py --kernel blocked_gemm
+run_case r6_blocked_2lvl_ikj        gem5_two_level_simple.py --kernel blocked_gemm_ikj
+run_case r7_blocked_2lvl_ikj_nomin  gem5_two_level_simple.py --kernel blocked_gemm_ikj_nomin
+run_case r8_blocked_pointer         gem5_two_level_simple.py --kernel blocked_gemm_pointer
+run_case r9_blocked_reg             gem5_two_level_simple.py --kernel blocked_gemm_reg

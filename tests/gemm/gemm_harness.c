@@ -93,6 +93,7 @@ random_init(unsigned int seed)
 void
 reference()
 {
+    int flag = 0;
 #if GEMM_2D
     for (size_t i = 0; i < M; i++) {
         for (size_t j = 0; j < N; j++) {
@@ -103,6 +104,7 @@ reference()
             if (fabs(sum - C[i][j]) > 1e-3) {
                 LOG_ERROR("(%zu, %zu) mismatched. \n\t expected: %f; got: %f",
                           i, j, sum, C[i][j]);
+                flag = 1;
             }
         }
     }
@@ -116,10 +118,14 @@ reference()
             if (fabs(sum - C[get_c(i, j)]) > 1e-3) {
                 LOG_ERROR("(%zu, %zu) mismatched. \n\t expected: %f; got: %f",
                           i, j, sum, C[get_c(i, j)]);
-                return;
+                flag = 1;
             }
         }
     }
 #endif
-    LOG_INFO("SUCCESSFULLY PASSED.");
+    if (!flag) {
+        LOG_INFO("SUCCESSFULLY PASSED.");
+    } else {
+        LOG_ERROR("Mismatch founded.");
+    }
 }

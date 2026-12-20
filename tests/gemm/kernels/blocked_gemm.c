@@ -39,18 +39,7 @@ gemm_kernel(size_t M, size_t N, size_t K, float **A, float **B, float **C)
 void
 gemm_kernel(size_t M, size_t N, size_t K, float *A, float *B, float *C)
 {
-    for (size_t bi = 0; bi < M; bi += BM) {
-        for (size_t bj = 0; bj < N; bj += BN) {
-            for (size_t bk = 0; bk < K; bk += BK) {
-                for (size_t i = bi; i < min(M, bi + BM); i++) {
-                    for (size_t j = bj; j < min(N, bj + BN); j++) {
-                        for (size_t k = bk; k < min(K, bk + BK); k++) {
-                            C[get_c(i, j)] += A[get_a(i, k)] * B[get_b(k, j)];
-                        }
-                    }
-                }
-            }
-        }
-    }
+    LOG_ERROR("Not implemented!");
+    return -1;
 }
 #endif
