@@ -1,4 +1,5 @@
 from m5.objects import *
+from m5.objects.ReplacementPolicies import *
 
 
 class L1ICache(Cache):
@@ -19,6 +20,7 @@ class L1ICache(Cache):
         mshrs: int = 16,
         tgts_per_mshr: int = 20,
         writeback_clean: bool = True,
+        sequential_access: bool = False,
         PrefetcherCls: type[BasePrefetcher] = None,
     ):
         super().__init__()
@@ -30,6 +32,7 @@ class L1ICache(Cache):
         self.mshrs = mshrs
         self.tgts_per_mshr = tgts_per_mshr
         self.writeback_clean = writeback_clean
+        self.sequential_access = sequential_access
         if PrefetcherCls is not None:
             self.prefetcher = PrefetcherCls()
 
@@ -52,6 +55,7 @@ class L1DCache(Cache):
         mshrs: int = 16,
         tgts_per_mshr: int = 20,
         writeback_clean: bool = False,
+        sequential_access: bool = False,
         PrefetcherCls: type[BasePrefetcher] = None,
     ):
         super().__init__()
@@ -63,6 +67,7 @@ class L1DCache(Cache):
         self.mshrs = mshrs
         self.tgts_per_mshr = tgts_per_mshr
         self.writeback_clean = writeback_clean
+        self.sequential_access = sequential_access
         if PrefetcherCls is not None:
             self.prefetcher = PrefetcherCls()
 
@@ -83,6 +88,7 @@ class L2Cache(Cache):
         tgts_per_mshr: int = 12,
         writeback_clean: bool = False,
         clusivity: Clusivity = "mostly_incl",
+        replacement_policy: str = "LRURP",
         PrefetcherCls: type[BasePrefetcher] = None,
     ):
         super().__init__()
@@ -95,5 +101,15 @@ class L2Cache(Cache):
         self.tgts_per_mshr = tgts_per_mshr
         self.writeback_clean = writeback_clean
         self.clusivity = clusivity
+        if replacement_policy == "TreePLRURP":
+            self.replacement_policy = TreePLRURP()
+        elif replacement_policy == "FIFORP":
+            self.replacement_policy = FIFORP()
+        elif replacement_policy == "RandomRP":
+            self.replacement_policy = RandomRP()
+        elif replacement_policy == "BRRIRP":
+            self.replacement_policy = BRRIPRP()
+        else:
+            self.replacement_policy = LRURP()
         if PrefetcherCls is not None:
             self.prefetcher = PrefetcherCls()

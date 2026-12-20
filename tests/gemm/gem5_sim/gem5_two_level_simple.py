@@ -9,6 +9,8 @@ from configs.gem5_args import *
 
 # import configs.
 from configs.gem5_cache import *
+from configs.gem5_minor_cpu import *
+from configs.gem5_o3_cpu import *
 
 # import the m5 (gem5) library created when gem5 is built
 import m5
@@ -29,7 +31,17 @@ system.mem_mode = "timing"  # Use timing accesses
 system.mem_ranges = [AddrRange("512MiB")]  # Create an address range
 
 # Create a simple CPU
-system.cpu = X86TimingSimpleCPU()
+if cpu == "timing":
+    system.cpu = X86TimingSimpleCPU()
+elif cpu == "minor":
+    system.cpu = MyX86MinorCPU(
+        decodeInputWidth=minor_width,
+        executeInputWidth=minor_width,
+        executeIssueLimit=minor_width,
+        executeCommitLimit=minor_width,
+    )
+else:
+    system.cpu = MyX86O3CPU(simd_units=simd_units)
 
 # Create 2 level Cache hierarchy here.
 l1_ic = L1ICache(
@@ -41,6 +53,7 @@ l1_ic = L1ICache(
     mshrs=16,
     tgts_per_mshr=20,
     writeback_clean=True,
+    sequential_access=l1_seq,
 )
 l1_dc = L1DCache(
     size=l1_dc_cap,
@@ -51,6 +64,7 @@ l1_dc = L1DCache(
     mshrs=16,
     tgts_per_mshr=20,
     writeback_clean=False,
+    sequential_access=l1_seq,
 )
 l2c = L2Cache(
     size=l2_cap,
@@ -61,6 +75,7 @@ l2c = L2Cache(
     mshrs=20,
     tgts_per_mshr=12,
     writeback_clean=False,
+    replacement_policy=l2_rp,
 )
 
 # Create a memory bus
