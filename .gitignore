@@ -38,3 +38,8 @@ configs/dram/lowp_sweep.cfg
 .vscode
 typings
 .DS_Store
+*bin/
+
+
+tests/gemm/plan.md
+tests/gemm/process.md
