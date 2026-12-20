@@ -1,5 +1,6 @@
 #include <errno.h>
 #include <getopt.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,12 +20,13 @@ main(int argc, char *argv[])
 {
     int c;
 
-    int check = 0;
+    int check = 1;
     unsigned int seed = 42;
 
     static struct option long_options[] = {
         {"check", required_argument, NULL, 0},
         {"seed", required_argument, NULL, 0},
+        {"kernel", required_argument, NULL, 0},
         {0, 0, 0, 0}};
 
     while (1) {
@@ -77,14 +79,17 @@ main(int argc, char *argv[])
     gemm_kernel(M, N, K, A, B, C);
     ROI_END();
 
-    float c00;
+    double c_sum = 0;
+    for (size_t i = 0; i < M; i++) {
+        for (size_t j = 0; j < N; j++) {
 #if GEMM_2D
-    c00 = C[0][0];
+            c_sum += C[i][j];
 #else
-    c00 = C[0];
+            c_sum += C[get_c(i, j)];
 #endif
-
-    LOG_INFO("Kernel: %s, C[0][0] = %f", GEMM_KERNEL_NAME, c00);
+        }
+    }
+    LOG_INFO("Kernel: %s, C_sum = %f", GEMM_KERNEL_NAME, c_sum);
 
     if (check) {
         reference();

@@ -1,4 +1,11 @@
-import os
+"""
+Arm OOO + 2 level cache CPU simulation.
+Usage: Make sure under gem5/ dir.
+
+build/ALL/gem5.opt tests/gemm/gem5_sim/gem5_ooo_sim.py --kernel blocked_gemm --isa arm
+"""
+
+from configs.gem5_args import *
 
 from m5.objects import (
     ArmO3CPU,
@@ -69,13 +76,9 @@ board = SimpleBoard(
     clk_freq="3GHz",
 )
 
-thispath = os.path.dirname(os.path.realpath(__file__))
-binary_path = os.path.join(
-    thispath,
-    "bin/arm/gemm",
+board.set_se_binary_workload(
+    BinaryResource(local_path=binary), arguments=["--check", "1"]
 )
-
-board.set_se_binary_workload(BinaryResource(local_path=binary_path))
 
 simulator = Simulator(board)
 simulator.run()

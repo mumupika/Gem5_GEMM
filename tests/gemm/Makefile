@@ -14,8 +14,9 @@ GEM5  := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/../..
 M5INC := $(GEM5)/include
 M5ABI := $(GEM5)/util/m5/src/abi
 
-BIN := bin
-OBJ := build
+BUILD_DIR := build
+BIN := $(BUILD_DIR)/bin
+OBJ := $(BUILD_DIR)/obj
 
 # ---- compilers ----
 CC_x86   := x86_64-linux-gnu-gcc
@@ -23,8 +24,8 @@ CC_arm   := aarch64-linux-gnu-gcc
 CC_riscv := riscv64-linux-gnu-gcc
 
 # ---- compile flags ----
-HARNESS_FLAGS := -O2 -g -Wall -Wextra -I. -I$(M5INC)
-KERNEL_FLAGS  := -g -Wall -Wextra -I. -I$(M5INC)
+HARNESS_FLAGS := -O2 -g -Wall -Wextra -I. -I$(M5INC) -std=c11
+KERNEL_FLAGS  := -g -Wall -Wextra -I. -I$(M5INC) -std=c11
 LINK_FLAGS    := -static -no-pie
 
 # ---- march flags ----
@@ -38,10 +39,10 @@ M5OP_x86   := x86
 M5OP_riscv := riscv
 
 # ---- kernels ----
-ARM_KERNELS    := naive_gemm
-X86_KERNELS    := naive_gemm
-RISCV_KERNELS  := naive_gemm
-NATIVE_KERNELS := naive_gemm
+ARM_KERNELS    := naive_gemm blocked_gemm
+X86_KERNELS    := naive_gemm blocked_gemm
+RISCV_KERNELS  := naive_gemm blocked_gemm
+NATIVE_KERNELS := naive_gemm blocked_gemm
 
 # ---- per kernel options ----
 # KFLAGS_naive_gemm := -O0
@@ -99,4 +100,4 @@ $(BIN)/native/%: kernels/%.c gemm.c gemm_harness.c gemm_harness.h Makefile
 native: $(addprefix $(BIN)/native/,$(NATIVE_KERNELS))
 
 clean:
-	rm -rf $(BIN) $(OBJ)
+	rm -rf $(BUILD_DIR)

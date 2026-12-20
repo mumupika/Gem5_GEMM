@@ -120,6 +120,6 @@ reference()
             }
         }
     }
-    LOG_INFO("SUCCESSFULLY PASSED.");
 #endif
+    LOG_INFO("SUCCESSFULLY PASSED.");
 }
