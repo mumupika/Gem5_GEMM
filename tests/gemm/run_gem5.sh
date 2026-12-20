@@ -7,13 +7,14 @@ cd "$SCRIPT_DIR/../.." || { echo "cannot locate repo root" >&2; exit 1; }
 GEM5="build/ALL/gem5.opt"
 RESULTS="tests/gemm/results"
 SIM="tests/gemm/gem5_sim"
+ISA="x86"
 
 run_case() {
     local name="$1"; shift
     local script="$1"; shift
     local outdir="$RESULTS/$name"
     mkdir -p "$outdir"
-    "$GEM5" --outdir="$outdir" "$SIM/$script" "$@" 2>&1 \
+    "$GEM5" --outdir="$outdir" "$SIM/$script" --isa "$ISA" "$@" 2>&1 \
         | tee "$outdir/log.txt"
 }
 
@@ -26,3 +27,10 @@ run_case r6_blocked_2lvl_ikj        gem5_two_level_simple.py --kernel blocked_ge
 run_case r7_blocked_2lvl_ikj_nomin  gem5_two_level_simple.py --kernel blocked_gemm_ikj_nomin
 run_case r8_blocked_pointer         gem5_two_level_simple.py --kernel blocked_gemm_pointer
 run_case r9_blocked_reg             gem5_two_level_simple.py --kernel blocked_gemm_reg
+run_case r10_blocked_sse            gem5_two_level_simple.py --kernel blocked_gemm_sse
+run_case r11_naive_o2_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o2
+run_case r12_naive_o3_2lvl          gem5_two_level_simple.py --kernel naive_gemm_o3
+run_case r13_blocked_reg_o2         gem5_two_level_simple.py --kernel blocked_gemm_reg_o2
+run_case r14_blocked_sse_o2         gem5_two_level_simple.py --kernel blocked_gemm_sse_o2
+run_case r15_blocked_sse_16         gem5_two_level_simple.py --kernel blocked_gemm_sse_16
+run_case r16_blocked_sse_16_o2      gem5_two_level_simple.py --kernel blocked_gemm_sse_16_o2

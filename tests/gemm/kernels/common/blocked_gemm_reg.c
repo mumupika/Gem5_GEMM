@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <stdlib.h>
 
 #include "gemm_harness.h"
 
@@ -87,6 +88,6 @@ void
 gemm_kernel(size_t M, size_t N, size_t K, float *A, float *B, float *C)
 {
     LOG_ERROR("Not implemented!");
-    return -1;
+    abort();
 }
 #endif
