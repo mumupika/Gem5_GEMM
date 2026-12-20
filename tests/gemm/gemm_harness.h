@@ -10,7 +10,7 @@
 
 // Defining data patterns.
 #ifndef GEMM_2D
-#define GEMM_2D 0 // Default 1-dim data.
+#define GEMM_2D 1 // Default 1-dim data.
 #endif
 
 // Data alignment.

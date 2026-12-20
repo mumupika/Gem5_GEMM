@@ -39,10 +39,10 @@ M5OP_x86   := x86
 M5OP_riscv := riscv
 
 # ---- kernels ----
-ARM_KERNELS    := naive_gemm blocked_gemm
-X86_KERNELS    := naive_gemm blocked_gemm
-RISCV_KERNELS  := naive_gemm blocked_gemm
-NATIVE_KERNELS := naive_gemm blocked_gemm
+ARM_KERNELS    := naive_gemm naive_gemm_ikj blocked_gemm blocked_gemm_ikj
+X86_KERNELS    := naive_gemm naive_gemm_ikj blocked_gemm blocked_gemm_ikj
+RISCV_KERNELS  := naive_gemm naive_gemm_ikj blocked_gemm blocked_gemm_ikj
+NATIVE_KERNELS := naive_gemm naive_gemm_ikj blocked_gemm blocked_gemm_ikj
 
 # ---- per kernel options ----
 # KFLAGS_naive_gemm := -O0

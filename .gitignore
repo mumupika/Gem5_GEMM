@@ -43,3 +43,4 @@ typings
 
 tests/gemm/plan.md
 tests/gemm/process.md
+tests/gemm/results

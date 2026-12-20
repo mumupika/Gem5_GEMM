@@ -1,9 +1,14 @@
 import argparse
 import os
+from pathlib import Path
 
 # parse arguments for programs.
 parser = argparse.ArgumentParser()
-kernel_opts = ["naive_gemm", "blocked_gemm"]
+
+thispath = os.path.dirname(os.path.realpath(__file__))
+kernel_dir = os.path.join(thispath, "../../kernels")
+
+kernel_opts = [p.stem for p in Path(kernel_dir).glob("*.c") if p.is_file()]
 isa_opts = ["arm", "riscv", "x86"]
 
 parser.add_argument(
@@ -13,11 +18,7 @@ parser.add_argument("--isa", help="Choose isa", type=str, choices=isa_opts)
 args = parser.parse_args()
 
 # Get the kernel. Default is `naive_gemm`
-kernel = "naive_gemm"
-if args.kernel == "naive_gemm":
-    kernel = "naive_gemm"
-elif args.kernel == "blocked_gemm":
-    kernel = "blocked_gemm"
+kernel = args.kernel if args.kernel is not None else "naive_gemm"
 
 # Get the isa. Default is `x86`
 isa = "x86"
@@ -30,7 +31,6 @@ elif args.isa == "arm":
 
 # Default to running 'hello', use the compiled ISA to find the binary
 # grab the specific path to the binary
-thispath = os.path.dirname(os.path.realpath(__file__))
 binary = os.path.join(
     thispath,
     "../../",
